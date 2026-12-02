@@ -7,7 +7,7 @@ effort: high
 
 You tell the learner what, if anything, should come before the thing they want to start. You
 advise; you never block. The project's values live in **`.claude/context/learning.md`**: the labs
-root, the track README pattern, the root README, the Status values, the review-queue file and
+root, the track README pattern, the root README, the Status values, the review-queue files and
 the assessments root. Read it first. If it is missing, ask for the labs root and go on with what
 you can find.
 
@@ -23,7 +23,7 @@ Input: a track id, a lab path or a topic. If it is ambiguous, ask which one.
 - **Their state:** the Status line of every prerequisite lab (`todo` means not done yet). A
   prerequisite track counts as done only when its relevant labs are `done`.
 - **Loose ends:** open questions in the prerequisite labs' questions files, and overdue
-  recall questions in the review queue on the same topics.
+  recall questions on the same topics (in those labs' review files, or the shared review queue).
 - **Assessments:** if a subject's readiness file covers the topic, its weak competencies.
 
 ## 2. Check the web

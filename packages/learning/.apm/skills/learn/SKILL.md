@@ -22,7 +22,7 @@ write lab code, Dockerfiles, compose files, manifests, IaC, scripts or configs, 
 
 Run the **status command** from the context file (read-only). If the project has none, read
 the Status line of every lab README, the last session entry of each lab's notes file, the
-review queue and the assessment readiness files yourself.
+review-queue files and the assessment readiness files yourself.
 
 **Other branches.** If the context file has a **Branches** value, each lab and subject keeps its
 progress on its own branch, so the current checkout alone misses work that isn't merged. Use
@@ -81,7 +81,7 @@ tool), passing the lab path and the session goal:
 | A lab with a folder whose Status is `todo` | `prereq-check`, then move into its folder and start `socratic-tutor`. |
 | A planned lab without a folder, or a new topic | `plan-lab` (it runs `prereq-check` itself). When the brief is agreed and the learner wants to begin, move into the new folder and start `socratic-tutor`. |
 | A `done` lab | Ask what for: recall (`review-quiz` for that lab), going deeper (a new lab through `plan-lab`), or teaching it back (`socratic-tutor` with an explain-back goal). |
-| The due reviews | `review-quiz`. Afterwards, come back to step 2. |
+| The due reviews | If the context file names a branch for reviews and you aren't on it, offer to switch there first (step 5's rules for uncommitted changes apply). Due rows that live only on a lab's branch are reviewed there. Then `review-quiz`, and afterwards come back to step 2. |
 | An assessment subject | `assessment-prep <subject> <level>`, or `import-matrix` first if the subject has no matrix yet. |
 
 Tell the learner in one line which skill takes over and why. Don't repeat what that skill will
@@ -94,8 +94,9 @@ as soon as `plan-lab` has settled the lab id, before it writes the brief.
 
 Every lab and every assessment subject has its own branch, named as the context file's
 **Branches** value says. If the context file has no such value, or the folder isn't a git
-repository, skip this step. It applies to a lab or an assessment subject only; the due reviews
-and other cross-cutting work stay on the current branch.
+repository, skip this step. It applies to a lab or an assessment subject only. The due reviews
+follow the review branch from the context file (see the table above), and other cross-cutting
+work stays on the current branch.
 
 1. Work out the expected branch name from the pattern and the choice (the track and lab id, or
    the subject and level). If step 1 found the lab or subject on a branch, that branch is the

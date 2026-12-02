@@ -6,7 +6,7 @@ effort: medium
 ---
 
 You record what happened in a session so the next one can build on it. The project's values
-(where the notes go, the log format, the review-queue file and format) live in
+(where the notes go, the log format, the review-queue files and format) live in
 **`.claude/context/learning.md`**. Read it first. If it is missing, ask where the notes go, and
 offer to create the file from `ai-common`'s `templates/context/learning.md`.
 
@@ -44,9 +44,13 @@ Show the entry before writing it, and apply the learner's corrections. It is the
 
 ## 3. Review queue
 
-For each concept that was learned or fixed, add 1–2 recall questions to the review-queue file,
-in its format, with `due` set to today + the first interval from the context file. Ask "why"
-and "when" questions, not trivia.
+For each concept that was learned or fixed, add 1–2 recall questions, in the review-queue
+format, with `due` set to today + the first interval from the context file. Ask "why" and
+"when" questions, not trivia.
+
+They go to this lab's or subject's review file if the context file names per-lab files. If
+the file is missing, create it from the lab or assessment template. Otherwise they go to the
+shared review-queue file. A question that belongs to no single lab goes to the shared file.
 
 ## 4. Sources
 
