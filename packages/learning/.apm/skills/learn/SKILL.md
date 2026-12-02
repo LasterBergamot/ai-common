@@ -68,7 +68,7 @@ tool), passing the lab path and the session goal:
 
 | The choice | What to do |
 |---|---|
-| A lab in progress (`learning` or `building`) | Move into its folder (step 5). Read its last notes entry; if reviews are due for this lab, offer `review-quiz` for them first. Then `socratic-tutor`, with the notes' **Next step** as the proposed session goal. |
+| A lab in progress (`learning` or `building`) | Check the branch (step 5) and move into its folder (step 6). Read its last notes entry; if reviews are due for this lab, offer `review-quiz` for them first. Then `socratic-tutor`, with the notes' **Next step** as the proposed session goal. |
 | A lab with a folder whose Status is `todo` | `prereq-check`, then move into its folder and start `socratic-tutor`. |
 | A planned lab without a folder, or a new topic | `plan-lab` (it runs `prereq-check` itself). When the brief is agreed and the learner wants to begin, move into the new folder and start `socratic-tutor`. |
 | A `done` lab | Ask what for: recall (`review-quiz` for that lab), going deeper (a new lab through `plan-lab`), or teaching it back (`socratic-tutor` with an explain-back goal). |
@@ -78,14 +78,48 @@ tool), passing the lab path and the session goal:
 Tell the learner in one line which skill takes over and why. Don't repeat what that skill will
 do anyway (for example, don't run `prereq-check` before `plan-lab`).
 
-## 5. Move into the lab folder
+Before the handed-over skill writes anything, check the branch (step 5). For a new topic, do it
+as soon as `plan-lab` has settled the lab id, before it writes the brief.
+
+## 5. Check the branch
+
+Every lab and every assessment subject has its own branch, named as the context file's
+**Branches** value says. If the context file has no such value, or the folder isn't a git
+repository, skip this step. It applies to a lab or an assessment subject only; the due reviews
+and other cross-cutting work stay on the current branch.
+
+1. Work out the expected branch name from the pattern and the choice (the track and lab id, or
+   the subject and level).
+2. Read the state (read-only): `git branch --show-current`, `git branch --all --list` and
+   `git status --porcelain`.
+3. Compare, and tell the learner in a line or two:
+   - **On the expected branch:** nothing to say beyond "on `<branch>`".
+   - **The expected branch exists** (locally or on the remote): say which branch they are on
+     instead, and propose `git switch <branch>`.
+   - **It doesn't exist:** propose creating it from the base branch the context file names:
+     `git switch -c <branch> <base>`.
+   - **A branch for the same lab or subject exists under another name** (another level, an
+     older pattern): name it and ask which one to use.
+   - **On the base branch or a detached HEAD:** say so; work there would mix with other labs.
+4. **Uncommitted changes** travel with `git switch`. Sort the changed paths by the lab or
+   subject they belong to, and say which ones:
+   - belong to the branch they are on: propose committing them there first (the checkpoint
+     from `session-log`), then switching;
+   - belong to the chosen lab: switching carries them to the right branch, which is what is
+     wanted; say so;
+   - belong to a third lab or subject: name them, and propose committing them on their own
+     branch first.
+5. Run the git commands **only after the learner's explicit go-ahead**. If they decline, carry
+   on and say once that the work is on `<current branch>`.
+
+## 6. Move into the lab folder
 
 Once a lab with a folder is chosen, change the shell's working directory to it (`cd <lab
 folder>`), so commands the learner asks you to read or explain run where the lab expects them.
 Say that you moved, and that their own terminal can follow with the same `cd`. File paths in
 the skills stay relative to the repo root.
 
-## 6. Closing the session
+## 7. Closing the session
 
 When the learner says they are done, or the session ends, offer `session-log`. It writes the
 notes entry in the project's format (with **Where I stopped** and **Next step**, so the next

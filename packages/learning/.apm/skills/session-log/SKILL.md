@@ -76,12 +76,19 @@ and mention that `roadmap-sync` refreshes the graphs.
 
 So the work can continue on another machine, end by proposing a checkpoint:
 
-1. Show `git status` for the lab (or assessment) folder and the files changed in this session.
+1. **Check the branch** if the context file has a **Branches** value: work out the expected
+   branch for this lab or subject and compare it with `git branch --show-current`. If they
+   differ, say so before anything else and propose moving first: `git switch <branch>` if it
+   exists, or `git switch -c <branch> <base>` from the base branch the context file names.
+   Uncommitted changes travel with the switch; if some of them belong to another lab or
+   subject, name them and leave them out of this commit.
+2. Show `git status` for the lab (or assessment) folder and the files changed in this session.
    Point out anything that must not be committed (keys, `.env` files, state files, build
    output). The project's `.gitignore` should already cover them; if it doesn't, say so.
-2. Propose the exact commands: `git add <paths>`, a commit with the message
-   `<track>/<lab>: <what was done>` (or `assessments/<subject>: <what was done>`), and a push.
-3. Run them **only after the learner's explicit go-ahead**. Work-in-progress commits are fine.
+3. Propose the exact commands: `git add <paths>`, a commit with the message
+   `<track>/<lab>: <what was done>` (or `assessments/<subject>: <what was done>`), and a push
+   (`git push -u origin <branch>` the first time a branch is pushed).
+4. Run them **only after the learner's explicit go-ahead**. Work-in-progress commits are fine.
 
 ## Never
 

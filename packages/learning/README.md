@@ -23,6 +23,9 @@ these skills.
   is covered in the same change.
 - **Continue anywhere:** `session-log` ends with a proposed checkpoint commit and push, run
   only after a go-ahead.
+- **One branch per lab or subject** (if the project's context file names a pattern): `learn`
+  checks the branch when a lab or subject is picked, `session-log` before the checkpoint commit.
+  Both propose the switch and run it only after a go-ahead.
 
 ## What it installs
 
@@ -30,13 +33,13 @@ Every primitive declares `model:` and `effort:` (see `docs/AUTHORING.md`).
 
 | Primitive | Purpose | model | effort |
 |---|---|---|---|
-| `learn` | The entry point, started at the repo root: where you stand (status command), recommendations (repo, a short learning-only interview, the web), then `cd` into the lab and hand over to the skill below that fits | opus | medium |
+| `learn` | The entry point, started at the repo root: where you stand (status command), recommendations (repo, a short learning-only interview, the web), then the branch check, `cd` into the lab and hand over to the skill below that fits | opus | medium |
 | `socratic-tutor` | A learning session: prerequisite check on pick-up, probe, question, hint ladder, explain-back, summary and sources | opus | high |
 | `plan-lab` | Topic → prerequisite check → lab brief with Status line and References → node in the track graph → optional issue drafts | opus | high |
 | `prereq-check` | Before a track or lab: repo prerequisites and their Status, then web sources; reports "ready" or gaps; never blocks | opus | high |
 | `assessment-prep` | `<subject> <level>`: diagnose, coach the gaps, mock evaluation, update readiness, record sources | opus | high |
 | `import-matrix` | Pasted competency matrix → verbatim copy + normalised table with IDs + readiness tracker | sonnet | medium |
-| `session-log` | Session → notes in the learner's words, recall questions, sources, Status proposal, checkpoint commit proposal | sonnet | medium |
+| `session-log` | Session → notes in the learner's words, recall questions, sources, Status proposal, branch check, checkpoint commit proposal | sonnet | medium |
 | `review-quiz` | Spaced-repetition quiz from the review queue, then reschedules | sonnet | medium |
 | `roadmap-sync` | Lab Status lines and readiness → Mermaid status classes and heatmaps, only inside the generated markers | haiku | medium |
 | agent `socratic-reviewer` | Reviews the learner's code with questions, never with fixes. Read-only (Read, Grep, Glob) | sonnet | high |
