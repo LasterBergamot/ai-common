@@ -21,6 +21,8 @@ in `.claude/context/learning.md`.
 - **Status command:** `<python3 scripts/lab-status.py>` (read-only; prints the labs in
   progress with where the learner stopped and the next step, due reviews, assessment
   readiness, labs ready to start). Optional: without one, `learn` reads the files itself.
+  <Say whether it also reads the base branch and the lab/subject branches (and names the branch
+  each lab is on); if not, `learn` reads them with `git show`.>
 
 ## Tutor
 
