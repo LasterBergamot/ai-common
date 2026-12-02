@@ -8,14 +8,17 @@ in `.claude/context/learning.md`.
 ## Paths
 
 - **Labs root:** `<labs/>`. Each lab is `<labs/>/<track>/<lab>/`.
-- **Lab template:** `<labs/_template/>` (files: `<README.md, NOTES.md, QUESTIONS.md, TEARDOWN.md>`)
+- **Lab template:** `<labs/_template/>` (files: `<README.md, NOTES.md, QUESTIONS.md, TEARDOWN.md, REVIEW.md>`)
 - **Track README pattern:** `<labs/<track>/README.md>` (why, prerequisites, graph, lab table, References)
 - **Root README:** `<README.md>` (router and the track-level progress graph)
 - **Assessments root:** `<assessments/>`. Each subject is `<assessments/>/<subject>/`.
-- **Assessment template:** `<assessments/_template/>` (files: `<README.md, matrix.md, readiness.md, sessions/, mock/>`)
+- **Assessment template:** `<assessments/_template/>` (files: `<README.md, matrix.md, readiness.md, REVIEW.md, sessions/, mock/>`)
 - **Subject references file:** `<assessments/<subject>/README.md>` (its References section)
 - **Docs folder:** `<docs/>` (plain Markdown in the repo, relative links)
-- **Review queue:** `<docs/Review-Queue.md>`
+- **Review queue:** `<docs/Review-Queue.md>`, the shared file for questions that belong to no
+  single lab. Optionally, one review file per lab, `<labs/<track>/<lab>/REVIEW.md>`, and per
+  subject, `<assessments/<subject>/REVIEW.md>`, in the same format. Recommended with one
+  branch per lab: each file travels with its lab's branch, so merges don't conflict.
 - **Assessments heatmap page:** `<docs/Assessments.md>`
 - **Glossary:** `<docs/Glossary.md>`
 - **Status command:** `<python3 scripts/lab-status.py>` (read-only; prints the labs in
@@ -92,6 +95,8 @@ below 1024, relative bind mounts, LF line endings, …>
 - **Format:** <the table columns, and the markers that delimit the queue, if any>
 - **Intervals (days):** <1, 3, 7, 14, 30>; a miss goes back to the first interval
 - **IDs:** `<R-0001>`, increasing; never reused (if the format uses IDs)
+- **Review branch:** <`main`, or leave out>. `learn` offers to switch there before `review-quiz`.
+  Due rows that exist only on a lab's branch are reviewed on that branch.
 
 ## Visualization
 

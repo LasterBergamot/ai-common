@@ -64,7 +64,8 @@ assessment's Markdown files.
   only after a **met** in a mock evaluation. Add today's date.
 - Write the session log to `<assessments root>/<subject>/sessions/YYYY-MM-DD-<level>.md` in the
   format from the context file.
-- Add recall questions for the weak spots to the review queue (the `session-log` format).
+- Add recall questions for the weak spots to the subject's review file, or the shared review
+  queue if the project has no per-subject files (the `session-log` format).
 - Tell the learner: what is ready, what still has gaps, and which level-in-scope gaps to tackle
   next. Mention that `roadmap-sync` refreshes the readiness heatmap.
 - Add every online source used to the **References** section of the subject's references file

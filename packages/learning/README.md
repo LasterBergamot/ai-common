@@ -40,7 +40,7 @@ Every primitive declares `model:` and `effort:` (see `docs/AUTHORING.md`).
 | `assessment-prep` | `<subject> <level>`: diagnose, coach the gaps, mock evaluation, update readiness, record sources | opus | high |
 | `import-matrix` | Pasted competency matrix → verbatim copy + normalised table with IDs + readiness tracker | sonnet | medium |
 | `session-log` | Session → notes in the learner's words, recall questions, sources, Status proposal, branch check, checkpoint commit proposal | sonnet | medium |
-| `review-quiz` | Spaced-repetition quiz from the review queue, then reschedules | sonnet | medium |
+| `review-quiz` | Spaced-repetition quiz from the review queue (shared, or one file per lab and subject), then reschedules in the row's own file | sonnet | medium |
 | `roadmap-sync` | Lab Status lines and readiness → Mermaid status classes and heatmaps, only inside the generated markers | haiku | medium |
 | agent `socratic-reviewer` | Reviews the learner's code with questions, never with fixes. Read-only (Read, Grep, Glob) | sonnet | high |
 
