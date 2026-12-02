@@ -24,7 +24,7 @@ these skills.
 - **Continue anywhere:** `session-log` ends with a proposed checkpoint commit and push, run
   only after a go-ahead.
 - **One branch per lab or subject** (if the project's context file names a pattern): `learn`
-  checks the branch when a lab or subject is picked, `session-log` before the checkpoint commit.
+  reads every such branch for the overview (no checkout), checks the branch when a lab or subject is picked, `session-log` before the checkpoint commit.
   Both propose the switch and run it only after a go-ahead.
 
 ## What it installs

@@ -24,10 +24,19 @@ Run the **status command** from the context file (read-only). If the project has
 the Status line of every lab README, the last session entry of each lab's notes file, the
 review queue and the assessment readiness files yourself.
 
+**Other branches.** If the context file has a **Branches** value, each lab and subject keeps its
+progress on its own branch, so the current checkout alone misses work that isn't merged. Use
+the status command if it reads the other branches (the context file says so). If it doesn't,
+read the same files from the base branch and from every branch matching the pattern, local and
+remote, with `git show <ref>:<path>` (read-only, no checkout). Per lab or subject, keep the copy
+furthest along and note which branch it is on. Remote branches are only as fresh as the last
+`git fetch`. If the newest work may be on another machine, say so and offer to fetch.
+
 Show a short overview, at most about 15 lines:
 
 - **In progress:** each lab that is `learning` or `building`, with the date of its last session,
-  where the learner stopped and the next step, as the notes say
+  where the learner stopped and the next step, as the notes say, and the branch it is on when
+  that isn't the current one
 - **Due reviews:** how many, and for which labs
 - **Assessments** with weak competencies, if any
 - **Ready to start:** a handful, not the whole list; mention that there are more
@@ -89,7 +98,8 @@ repository, skip this step. It applies to a lab or an assessment subject only; t
 and other cross-cutting work stay on the current branch.
 
 1. Work out the expected branch name from the pattern and the choice (the track and lab id, or
-   the subject and level).
+   the subject and level). If step 1 found the lab or subject on a branch, that branch is the
+   one to use.
 2. Read the state (read-only): `git branch --show-current`, `git branch --all --list` and
    `git status --porcelain`.
 3. Compare, and tell the learner in a line or two:
