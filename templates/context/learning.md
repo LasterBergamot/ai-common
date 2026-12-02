@@ -80,6 +80,10 @@ below 1024, relative bind mounts, LF line endings, …>
 - **Checkpoint commit:** at the end of a session, propose `git add` of the lab or subject
   folder, a commit `<<track>/<lab>: <what was done>>` and a push. Only after an explicit
   go-ahead.
+- **Branches:** one branch per lab, `<lab/<track>-<lab>>`, and one per assessment subject,
+  `<assess/<subject>-<level>>`, made from `<main>`. `learn` checks the branch when a lab or
+  subject is picked, and `session-log` before the checkpoint commit. Leave this out to skip
+  the check.
 
 ## Review queue
 
