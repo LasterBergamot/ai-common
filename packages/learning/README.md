@@ -37,7 +37,7 @@ Every primitive declares `model:` and `effort:` (see `docs/AUTHORING.md`).
 | `socratic-tutor` | A learning session: prerequisite check on pick-up, probe, question, hint ladder, explain-back, summary and sources | opus | high |
 | `plan-lab` | Topic → prerequisite check → lab brief with Status line and References → node in the track graph → optional issue drafts | opus | high |
 | `prereq-check` | Before a track or lab: repo prerequisites and their Status, then web sources; reports "ready" or gaps; never blocks | opus | high |
-| `assessment-prep` | `<subject> <level>`: diagnose, coach the gaps, mock evaluation, update readiness, record sources | opus | high |
+| `assessment-prep` | `<subject> <level>`: diagnose, plan and coach the gaps (a progress line on every message), mock evaluation, update readiness, record sources | opus | high |
 | `import-matrix` | Pasted competency matrix → verbatim copy + normalised table with IDs + readiness tracker | sonnet | medium |
 | `session-log` | Session → notes in the learner's words, recall questions, sources, Status proposal, branch check, checkpoint commit proposal | sonnet | medium |
 | `review-quiz` | Spaced-repetition quiz from the review queue (shared, or one file per lab and subject), then reschedules in the row's own file | sonnet | medium |

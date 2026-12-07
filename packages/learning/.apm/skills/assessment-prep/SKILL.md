@@ -21,6 +21,29 @@ the learner. You may show a short **example to critique** ("what is wrong with t
 when the competency is about judging something, never a model answer to copy. Write only the
 assessment's Markdown files.
 
+## The progress line
+
+From the start of step 1 to the end of the session, start **every** message with one progress
+line, so the learner always knows where the session is. The default format (the context file's
+**Session progress line** entry, if there is one, overrides it):
+
+`▓▓░░░░░░░ blocks 2/9 · now: <block> · 22/46 can-explain (NOV 13/16 · INT 8/19 · ADV 1/11) · mock: —`
+
+- **Bar and `blocks done/total`:** one cell per coaching block in the session plan (step 1),
+  `▓` for a completed block, `░` for the rest. If the plan changes, the total changes with it.
+  Before the plan exists, leave the bar out and show `blocks —`.
+- **`now:`** the block in progress: a competency ID, or the group of IDs coached together.
+  `diagnose` during step 1, `mock` during step 3, `wrap-up` during step 4.
+- **Competency count:** how many competencies in scope are at least `can-explain`, overall and
+  per level in scope, lowest level first, each labelled with the level part of its IDs. Count
+  the rows of `readiness.md`, with every status changed earlier in this session applied (step 4
+  writes them).
+- **`mock:`** `—` until today's mock evaluation is scored, then its score,
+  `<met>/<in scope> met`.
+- **Derived, never stored:** work it out again for each message from `readiness.md` and the
+  session plan. It never goes into `readiness.md`, the session log, the mock file, the review
+  file or anywhere else.
+
 ## 0. Load the matrix
 
 - Read `<assessments root>/<subject>/matrix.md` (the normalised table with competency IDs) and
@@ -38,16 +61,21 @@ assessment's Markdown files.
 - Rate each answer: `not-started`, `learning` or `can-explain`. Don't explain yet; collect the
   gaps.
 - A gap at a lower level comes before anything at the chosen level.
+- End with the **session plan**: the coaching blocks for this sitting, in order, lowest level
+  first. One block is one gap: a competency ID, or a competency's IDs across levels when they
+  are best coached together. Fit it to the time the learner has, show it, and let the learner
+  reorder or drop blocks. The plan lives in the session only; blocks left over at the end go
+  into the session log's next step.
 
 ## 2. Coach the gaps
 
-- Take one gap at a time, lowest level first. Use the `socratic-tutor` method: one question at a
-  time, the hint ladder, explain-it-back.
+- Take one block of the session plan at a time, in order. Use the `socratic-tutor` method: one
+  question at a time, the hint ladder, explain-it-back.
 - Facts that depend on a vendor or a version (API parameter names, defaults, limits, which
   model supports what) are not yours to assert. Ask the learner to look them up in the vendor's
   current docs, and discuss what they find.
 - Keep a list of every online source used (yours and the learner's).
-- Move on when the learner can explain it back in their own words.
+- Move on when the learner can explain it back in their own words. That completes the block.
 
 ## 3. Mock evaluation
 
