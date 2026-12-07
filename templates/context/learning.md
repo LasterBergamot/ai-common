@@ -36,6 +36,10 @@ in `.claude/context/learning.md`.
   IaC, scripts, configs or certificates, under the labs root or in chat. Write Markdown only.
 - **Allowed exceptions:** <naming an API, command, flag or config key; linking official docs;
   a short example to critique in assessment prep; …>
+- **Session progress line (optional):** <the line `assessment-prep` starts every message with;
+  leave this out for its default,
+  `▓▓░░░░░░░ blocks 2/9 · now: <block> · 22/46 can-explain (NOV 13/16 · INT 8/19 · ADV 1/11) · mock: —`>.
+  Derived from `readiness.md` and the session plan; never stored.
 - **Picking up a track or lab:** run `prereq-check` first (repo, then web). It advises; the
   learner decides.
 - **Entry point:** `learn`, started at the repo root. It shows where the learner stands,
