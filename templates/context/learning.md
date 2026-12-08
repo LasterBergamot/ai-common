@@ -36,10 +36,18 @@ in `.claude/context/learning.md`.
   IaC, scripts, configs or certificates, under the labs root or in chat. Write Markdown only.
 - **Allowed exceptions:** <naming an API, command, flag or config key; linking official docs;
   a short example to critique in assessment prep; …>
-- **Session progress line (optional):** <the line `assessment-prep` starts every message with;
-  leave this out for its default,
-  `▓▓░░░░░░░ blocks 2/9 · now: <block> · 22/46 can-explain (NOV 13/16 · INT 8/19 · ADV 1/11) · mock: —`>.
-  Derived from `readiness.md` and the session plan; never stored.
+- **Session progress line (optional):** <the line `assessment-prep` and `socratic-tutor` start
+  every message with; leave this out for their defaults,
+  `▓▓░░░░░░░ blocks 2/9 · now: <block> · pace: medium · depth: standard · 22/46 can-explain (NOV 13/16 · INT 8/19 · ADV 1/11) · mock: —`
+  for assessment prep, and
+  `▓▓░░░ milestones 2/5 · now: <milestone> · pace: medium · depth: standard · goal: <session goal, shortened>`
+  for a lab (no bar or count for a topic without a lab)>. Derived from `readiness.md` and the
+  session plan, or from the lab README's milestone boxes and the session; never stored.
+- **Session pace and depth (optional):** <the default pace (`fast` · `medium` · `slow`) and
+  depth (`thin` · `standard` · `thorough`); leave this out for `medium` and `standard`. To
+  redefine a value, give it one line here; it replaces the skill's definition>. `socratic-tutor`
+  and `assessment-prep` ask for both at the start of every session. They are chosen per session,
+  never stored as a profile, and never relax the no-code rule or how a status moves.
 - **Picking up a track or lab:** run `prereq-check` first (repo, then web). It advises; the
   learner decides.
 - **Entry point:** `learn`, started at the repo root. It shows where the learner stands,
@@ -83,7 +91,8 @@ below 1024, relative bind mounts, LF line endings, …>
   `## Session YYYY-MM-DD: <goal>`
 - **Assessment sessions:** `<assessments/>/<subject>/sessions/YYYY-MM-DD-<level>.md`
 - **Format:** one `- **Label:** text` bullet per field, these labels, this order:
-  `Goal` · `What I can now explain` (in my words) · `What I built or changed` (prose and
+  `Goal` (its text starts with the session's pace and depth, `(fast, thin)`) ·
+  `What I can now explain` (in my words) · `What I built or changed` (prose and
   links) · `Misconceptions fixed` · `Still open` · `Where I stopped` · `Next step`. The last two
   are never left out while a lab is in progress; the status command and `learn` read them.
 - **Checkpoint commit:** at the end of a session, propose `git add` of the lab or subject

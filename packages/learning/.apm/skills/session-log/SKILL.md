@@ -27,7 +27,9 @@ in its order. Tools (and the `learn` skill) read the last entry, so don't rename
 reorder fields. The default, appended (newest last) under a `## Session YYYY-MM-DD: <goal>`
 heading, one `- **Label:** text` bullet per field:
 
-- **Goal:** what this session set out to do
+- **Goal:** what this session set out to do. If the tutor asked for a pace and a depth, the
+  text starts with them: `- **Goal:** (fast, thin) coach PE-04 to PE-06`. The label stays as
+  it is, and so does the `## Session` heading; the values go in the text only.
 - **What I can now explain:** in the learner's own words, quoted or closely paraphrased from
   the conversation, never your explanation
 - **What I built or changed:** in prose, with links to the learner's files

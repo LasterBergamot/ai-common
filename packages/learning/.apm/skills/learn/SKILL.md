@@ -87,6 +87,11 @@ tool), passing the lab path and the session goal:
 Tell the learner in one line which skill takes over and why. Don't repeat what that skill will
 do anyway (for example, don't run `prereq-check` before `plan-lab`).
 
+**Pace and depth:** don't ask for them here. `socratic-tutor` and `assessment-prep` ask at the
+start of their session; you may say in the hand-over line that they will. If the learner
+already named a pace or a depth, pass it on in the arguments (`pace: fast depth: thin`) so the
+question isn't asked twice. The interview's "how deep" is about what to pick, not this.
+
 Before the handed-over skill writes anything, check the branch (step 5). For a new topic, do it
 as soon as `plan-lab` has settled the lab id, before it writes the brief.
 

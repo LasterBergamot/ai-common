@@ -34,10 +34,10 @@ Every primitive declares `model:` and `effort:` (see `docs/AUTHORING.md`).
 | Primitive | Purpose | model | effort |
 |---|---|---|---|
 | `learn` | The entry point, started at the repo root: where you stand (status command), recommendations (repo, a short learning-only interview, the web), then the branch check, `cd` into the lab and hand over to the skill below that fits | opus | medium |
-| `socratic-tutor` | A learning session: prerequisite check on pick-up, probe, question, hint ladder, explain-back, summary and sources | opus | high |
+| `socratic-tutor` | A learning session: prerequisite check on pick-up, pace and depth, probe, question, hint ladder, explain-back (a progress line on every message), summary and sources | opus | high |
 | `plan-lab` | Topic → prerequisite check → lab brief with Status line and References → node in the track graph → optional issue drafts | opus | high |
 | `prereq-check` | Before a track or lab: repo prerequisites and their Status, then web sources; reports "ready" or gaps; never blocks | opus | high |
-| `assessment-prep` | `<subject> <level>`: diagnose, plan and coach the gaps (a progress line on every message), mock evaluation, update readiness, record sources | opus | high |
+| `assessment-prep` | `<subject> <level>`: pace and depth, diagnose, plan and coach the gaps (a progress line on every message), mock evaluation, update readiness, record sources | opus | high |
 | `import-matrix` | Pasted competency matrix → verbatim copy + normalised table with IDs + readiness tracker | sonnet | medium |
 | `session-log` | Session → notes in the learner's words, recall questions, sources, Status proposal, branch check, checkpoint commit proposal | sonnet | medium |
 | `review-quiz` | Spaced-repetition quiz from the review queue (shared, or one file per lab and subject), then reschedules in the row's own file | sonnet | medium |
