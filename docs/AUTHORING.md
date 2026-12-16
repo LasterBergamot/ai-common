@@ -17,6 +17,24 @@
   byte-for-byte, so Claude Code reads them as before.
 - State-changing git/gh steps always ask first.
 
+## Skills and agents that call each other
+
+A skill should use another one instead of repeating its procedure: `repo-audit` is the umbrella
+audit, `create-pr` runs `triage-dependabot`, `update-documentation` and `convention-reviewer`,
+and `close-out` files through `new-issue`.
+
+- **Name it exactly, and say which tool calls it.** A skill goes through the `Skill` tool, an
+  agent through the `Agent` tool. One from a plugin carries the plugin's name:
+  `engineering:tech-debt`, `pr-review-toolkit:silent-failure-hunter`.
+- **Never make a plugin a requirement.** Write what happens when it isn't installed (carry on,
+  and say what wasn't covered). Skills of this package may count on each other.
+- **Keep the skills callable.** `disable-model-invocation: true` hides a skill from Claude, and so
+  from every other skill and agent. Don't set it here. The "ask first" steps are the safeguard.
+- **An agent needs `Skill` in its `tools:`** to call skills. It can't ask the user anything, so a
+  read-only agent calls only skills that report. Say that in its text.
+- **Agents return, skills act.** An agent here reports or drafts; the calling skill shows the
+  result to the user and makes the change after approval.
+
 ## Extra rules for the learning package
 
 - **Every skill and every agent declares both `model:` and `effort:`.** Here they are not
@@ -58,11 +76,20 @@
 
 1. Bump `version` in the changed package's `apm.yml` (SemVer: a skill that now needs a new
    context-file value is a minor bump before 1.0).
-2. Commit, then tag the repo and push the tag:
+2. Merge it to `main`, then tag the merge commit with **the package's name and version**, and push
+   the tag:
 
    ```bash
-   git tag v0.2.0 && git push origin main v0.2.0
+   git fetch origin
+   git tag workflow-v0.7.0 origin/main && git push origin workflow-v0.7.0
    ```
 
-   One tag covers both packages; the package versions say which one changed.
-3. Update each project as `USING.md` describes (change the tag, `apm install`, commit).
+   The prefix must equal the package's folder name (`workflow`, `learning`, `guards`):
+   Dependabot uses it to tell which package a tag belongs to. Tag only the package that changed.
+   If two changed, push two tags.
+3. Dependabot opens a PR in every project that installs the package. It can't install the files,
+   so finish the PR as `USING.md` describes ("Updating a project"). To update a project at once,
+   follow the same section by hand.
+
+The plain tags `v0.1.0` to `v0.6.0` are from before this rule, when one tag covered every
+package. Keep them, because lock files still refer to them, but don't add new ones.

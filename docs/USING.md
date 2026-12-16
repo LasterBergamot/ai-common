@@ -23,7 +23,7 @@ of the machine setup (status line, deny rules, git aliases), see
 [Machine setup with dev-config](#machine-setup-with-dev-config) below.
 
 ```bash
-apm install -g LasterBergamot/ai-common/packages/guards#v0.1.1 --target claude
+apm install -g LasterBergamot/ai-common/packages/guards#guards-v0.1.1 --target claude
 ```
 
 What happens:
@@ -66,7 +66,7 @@ For Claude Code without any project (questions, writing, scripts, admin work):
 2. Clone `dev-config` and run its installer. Pick `claude-statusline`,
    `claude-settings-statusline`, `claude-settings-deny` and, if you want them, `git-aliases`.
 3. Install the guards (step 1):
-   `GITHUB_APM_PAT=$(gh auth token) apm install -g LasterBergamot/ai-common/packages/guards#<tag> --target claude`.
+   `GITHUB_APM_PAT=$(gh auth token) apm install -g LasterBergamot/ai-common/packages/guards#guards-v<version> --target claude`.
 4. Create `~/.claude/hooks/local.sh` from `~/.claude/hooks/guards/scripts/local.sh.example`.
    List this machine's folders that must never be written without asking (media libraries,
    backup drives) and its services. Add a matching `Edit(//d/Media/**)`-style rule to
@@ -103,13 +103,13 @@ From the project root:
 
 ```bash
 apm init -y --target claude          # only if the project has no apm.yml yet
-apm install LasterBergamot/ai-common/packages/workflow#v0.2.0
+apm install LasterBergamot/ai-common/packages/workflow#workflow-v0.7.0
 ```
 
 This adds the dependency to `apm.yml`, writes `apm.lock.yaml`, adds `apm_modules/` to
 `.gitignore`, and deploys:
 - the skills to `.claude/skills/<name>/SKILL.md`,
-- the agent to `.claude/agents/convention-reviewer.md`.
+- the agents to `.claude/agents/<name>.md`.
 
 **Commit** `apm.yml`, `apm.lock.yaml` and the deployed `.claude/skills/` and
 `.claude/agents/` files. Committing them means anyone who clones the project gets the skills
@@ -126,14 +126,23 @@ fill them in:
 
 | File | Read by |
 |------|---------|
-| `templates/context/issues.md` → `.claude/context/issues.md` | `new-issue` |
-| `templates/context/pr-checklist.md` → `.claude/context/pr-checklist.md` | `create-pr`, `triage-dependabot` |
+| `templates/context/issues.md` → `.claude/context/issues.md` | `new-issue`, `close-out`, the `issue-planner` agent |
+| `templates/context/pr-checklist.md` → `.claude/context/pr-checklist.md` | `create-pr`, `triage-dependabot`, `close-out` |
 | `templates/context/docs.md` → `.claude/context/docs.md` | `update-documentation` |
 | `templates/context/audit.md` → `.claude/context/audit.md` | `repo-audit` |
+| `templates/context/ui-review.md` → `.claude/context/ui-review.md` | the `ui-reviewer` agent (only if the project has a UI) |
 | `templates/context/learning.md` → `.claude/context/learning.md` | every `learning` skill and the `socratic-reviewer` agent (only if the learning package is installed) |
 
 `setup-project` needs no context file: it follows the project's setup runbook (the router's
 setup row, or `documentation/Setup.md`).
+
+Some skills also use Anthropic's plugins, if they are installed: `repo-audit` calls
+`engineering`, `design`, `pr-review-toolkit`, `claude-md-management` and `claude-security`. They
+are optional; without them the skill says what it couldn't cover. Install one once per machine:
+
+```bash
+claude plugin install pr-review-toolkit@claude-plugins-official
+```
 
 For a new project, also start from `templates/CLAUDE.md` and `templates/settings.project.json`.
 
@@ -144,8 +153,8 @@ For a learning repo only. The skills tutor Socratically and never write code for
 projects that list only `workflow` (lineup, for example) never get these skills.
 
 ```bash
-apm install LasterBergamot/ai-common/packages/workflow#<tag>   # the learning skills draft issues with new-issue
-apm install LasterBergamot/ai-common/packages/learning#<tag>
+apm install LasterBergamot/ai-common/packages/workflow#workflow-v<version>   # the learning skills draft issues with new-issue
+apm install LasterBergamot/ai-common/packages/learning#learning-v<version>
 ```
 
 The skills deploy to `.claude/skills/` and the `socratic-reviewer` agent to `.claude/agents/`.
@@ -161,14 +170,61 @@ Socratic output style.
 - In Claude Code, `/` lists the skills. Ask for `new-issue` and check that it reads
   `.claude/context/issues.md`.
 
-## Updating a project to a new ai-common version
+## 5. Get updates from Dependabot
 
-```bash
-# change the tag in apm.yml (e.g. #v0.1.0 -> #v0.2.0), then:
-apm install
-git diff .claude/   # review what changed in the deployed skills
+Add this to the project's `.github/dependabot.yml`, next to its other ecosystems:
+
+```yaml
+version: 2
+updates:
+  # Skills and agents from ai-common (apm.yml + apm.lock.yaml).
+  - package-ecosystem: "apm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
 ```
 
-Commit `apm.yml`, `apm.lock.yaml` and the changed deployed files together.
-Never edit a deployed skill in the project: `apm audit` reports it as drift, and the next
+Dependabot changes only `apm.yml` and `apm.lock.yaml`, not the installed files. Let CI catch that,
+in a job that a PR must pass:
+
+```yaml
+- name: Install the APM CLI
+  uses: microsoft/apm-action@<commit SHA>  # v1.x
+  with:
+    setup-only: "true"
+- name: Installed skills match apm.yml and apm.lock.yaml
+  run: |
+    apm audit --ci --no-policy   # no skill was edited by hand
+    apm install                  # must change nothing; after a bare Dependabot PR it does
+    if [ -n "$(git status --porcelain -- .claude)" ]; then
+      git status --short -- .claude
+      echo "::error::The installed skills are out of date. Run 'apm install' on this branch and commit the result."
+      exit 1
+    fi
+```
+
+Both commands are needed (`APM.md`, decision 7). If the step fails on a lock file that "a newer
+APM" wrote, raise the action's version, or its `apm-version` input.
+
+## Updating a project to a new ai-common version
+
+Dependabot opens the PR; you finish it on its branch. To update without waiting for it, change the
+tag in `apm.yml` yourself on a new branch (for example `#workflow-v0.7.0` to `#workflow-v0.8.0`).
+Either way:
+
+```bash
+apm install
+git diff .claude/   # review what changed in the installed skills
+apm audit --ci --no-policy
+```
+
+If a newer APM than the one that wrote the files refuses to install ("no trustworthy local
+deployment baseline"), run `apm install --force`. It overwrites the installed files, so check first
+that the base branch passes the CI step: then there is no hand edit to lose.
+
+Compare `templates/context/` with the project's context files too: a minor version can add a
+value that a skill now reads.
+
+Commit `apm.yml`, `apm.lock.yaml` and the changed installed files together.
+Never edit an installed skill in the project: `apm audit` reports it as drift, and the next
 install overwrites it. Change it in `ai-common` instead (see `AUTHORING.md`).

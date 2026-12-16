@@ -27,3 +27,10 @@ Read by the `new-issue` skill. The skill holds the procedure; this file holds th
 
 - Project **#<n>** (owner `<owner>`), or "no board". Auto-add on or off.
 - Fields: <Status / Area / Priority / Size and their values>
+
+## Execution brief
+
+Read by the `issue-planner` agent.
+
+- <when an issue needs one, the headings it must have, and which model and effort to name; or
+  "the agent's default format">

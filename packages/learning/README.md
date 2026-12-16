@@ -5,7 +5,7 @@ Source: `packages/learning/.apm/`. Deployed copies: the project's `.claude/skill
 `.claude/agents/` (never edit them there).
 
 The package is opt-in. A project gets it only if its own `apm.yml` lists
-`LasterBergamot/ai-common/packages/learning#<tag>`. Projects that list only `workflow` never see
+`LasterBergamot/ai-common/packages/learning#learning-v<version>`. Projects that list only `workflow` never see
 these skills.
 
 ## The rules every primitive follows
