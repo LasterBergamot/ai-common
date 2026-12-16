@@ -103,7 +103,7 @@ From the project root:
 
 ```bash
 apm init -y --target claude          # only if the project has no apm.yml yet
-apm install LasterBergamot/ai-common/packages/workflow#workflow-v0.7.0
+apm install LasterBergamot/ai-common/packages/workflow#workflow-v0.7.1
 ```
 
 This adds the dependency to `apm.yml`, writes `apm.lock.yaml`, adds `apm_modules/` to
@@ -198,7 +198,7 @@ in a job that a PR must pass:
     apm install                  # must change nothing; after a bare Dependabot PR it does
     if [ -n "$(git status --porcelain -- .claude)" ]; then
       git status --short -- .claude
-      echo "::error::The installed skills are out of date. Run 'apm install' on this branch and commit the result."
+      echo "::error::The installed skills are out of date. Run 'apm install --force' on this branch and commit the result."
       exit 1
     fi
 ```
@@ -209,18 +209,20 @@ APM" wrote, raise the action's version, or its `apm-version` input.
 ## Updating a project to a new ai-common version
 
 Dependabot opens the PR; you finish it on its branch. To update without waiting for it, change the
-tag in `apm.yml` yourself on a new branch (for example `#workflow-v0.7.0` to `#workflow-v0.8.0`).
+tag in `apm.yml` yourself on a new branch (for example `#workflow-v0.7.1` to `#workflow-v0.8.0`).
 Either way:
 
 ```bash
-apm install
-git diff .claude/   # review what changed in the installed skills
-apm audit --ci --no-policy
+apm install --force
+apm audit --ci --no-policy   # must pass; it also scans the new files for hidden characters
+git status --short .claude/  # no skill may be missing, unless the new version dropped it
+git diff .claude/            # review what changed in the installed skills
 ```
 
-If a newer APM than the one that wrote the files refuses to install ("no trustworthy local
-deployment baseline"), run `apm install --force`. It overwrites the installed files, so check first
-that the base branch passes the CI step: then there is no hand edit to lose.
+Why `--force`: without it, APM 0.35.0 can delete the changed skills on the first run and write them
+back only on the second, and 0.37.0 and later can refuse a Dependabot PR ("no trustworthy local
+deployment baseline"). It also overwrites a skill that was edited by hand, so check first that the
+base branch passes the CI step: then there is no hand edit to lose.
 
 Compare `templates/context/` with the project's context files too: a minor version can add a
 value that a skill now reads.

@@ -48,8 +48,8 @@ hashes (drift) and scans for hidden Unicode in the deployed content.
 ## Known limits
 
 - Dependabot updates `apm.yml` and `apm.lock.yaml`, but not the installed files under `.claude/`
-  (dependabot-core#16792 is the open change for that). Until it does, someone runs `apm install`
-  on the PR's branch. The `triage-dependabot` skill has the steps.
+  (dependabot-core#16792 is the open change for that). Until it does, someone runs
+  `apm install --force` on the PR's branch. The `triage-dependabot` skill has the steps.
 - An older APM can't work with a lock file that a newer one wrote. CI must not use an older version
   than the machine that ran `apm install`.
 - Dependabot doesn't cover the **guards**: they are installed per machine, not from a repo.

@@ -18,7 +18,7 @@ file holds the values.
 - **Lock file:** <command that regenerates it>; then <re-test commands>.
 - **Known recurring cases:** <e.g. linter bumps that add rules>
 - **APM packages** (skills and agents from `ai-common`): Dependabot updates only `apm.yml` and
-  `apm.lock.yaml`. Run `apm install` on its branch and commit the result; <check> fails until then.
+  `apm.lock.yaml`. Run `apm install --force` on its branch and commit the result; <check> fails until then.
 
 ## Gates, in order
 
