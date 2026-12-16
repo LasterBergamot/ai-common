@@ -17,6 +17,8 @@ file holds the values.
 - **Core dependencies:** <list>
 - **Lock file:** <command that regenerates it>; then <re-test commands>.
 - **Known recurring cases:** <e.g. linter bumps that add rules>
+- **APM packages** (skills and agents from `ai-common`): Dependabot updates only `apm.yml` and
+  `apm.lock.yaml`. Run `apm install` on its branch and commit the result; <check> fails until then.
 
 ## Gates, in order
 
@@ -29,3 +31,11 @@ file holds the values.
 
 - Run `update-documentation` (doc map: `.claude/context/docs.md`).
 - <docs-touched check, and the opt-out line/label when there is no doc change>
+
+## After a merge
+
+Read by the `close-out` skill.
+
+- **Plan:** <plan or roadmap file, or "none">; an item is ticked like this: <format>
+- **Log row:** <where, and its format>
+- **Then:** <what a merge starts: a release, a deployment, how to check it>

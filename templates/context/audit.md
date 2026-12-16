@@ -7,6 +7,14 @@ covers here.
 - **Marker line:** `_Found in the <Mon YYYY> repository audit._`
 - **Not covered here:** <checks that belong to other skills>
 
+## Specialist skills
+
+The skill calls the general ones by itself (technical debt, tests, accessibility, dependencies,
+`CLAUDE.md`, security). List only what differs here.
+
+- **Also call:** <project skills, e.g. `compliance-audit`, and for what>
+- **Leave out:** <skill, and why>
+
 ## Code explorer
 
 Read: <paths>. Hunt for: <project-specific pitfalls>.
