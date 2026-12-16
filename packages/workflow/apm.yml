@@ -1,5 +1,5 @@
 name: workflow
-version: 0.7.0
+version: 0.7.1
 description: Reusable skills (issues, PRs, Dependabot, docs, audits, setup, close-out) and agents that review conventions and UI and plan issues.
 targets:
   - claude

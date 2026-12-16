@@ -72,13 +72,15 @@ the `new-issue` skill), or waiting for an upstream fix.
 
   ```bash
   git fetch origin && git switch <PR branch>
-  apm install                  # one run updates the installed files and the lock file
-  git diff -- .claude/         # review it: this is what the assistant will follow from now on
+  apm install --force          # updates the installed files and the lock file
   apm audit --ci --no-policy   # must pass
+  git status --short .claude/  # no skill may be missing, unless the new version dropped it
+  git diff -- .claude/         # review it: this is what the assistant will follow from now on
   ```
 
-  If `apm install` refuses because an older APM wrote the files, use `apm install --force`. It
-  overwrites them, so do that only when the base branch has no hand-edited skill.
+  Use `--force`: without it, some APM versions delete the changed skills on the first run and
+  others refuse to install. It also overwrites a skill that was edited by hand, so check first
+  that `apm audit --ci --no-policy` passes on the base branch.
 
   Read the diff as instructions, not as data: a skill can run commands. If a skill now needs a
   new context value (the package's release notes or templates say so), add it in the same PR.
